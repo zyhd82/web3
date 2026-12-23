@@ -1,0 +1,225 @@
+{
+	"compiler": {
+		"version": "0.8.34+commit.80d5c536"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [],
+				"stateMutability": "nonpayable",
+				"type": "constructor"
+			},
+			{
+				"inputs": [],
+				"name": "InsufficientBalance",
+				"type": "error"
+			},
+			{
+				"inputs": [],
+				"name": "NotOwner",
+				"type": "error"
+			},
+			{
+				"inputs": [],
+				"name": "OutsideDonationTime",
+				"type": "error"
+			},
+			{
+				"inputs": [],
+				"name": "ZeroAmount",
+				"type": "error"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "donor",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "amount",
+						"type": "uint256"
+					}
+				],
+				"name": "Donation",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "owner",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "amount",
+						"type": "uint256"
+					}
+				],
+				"name": "Withdrawal",
+				"type": "event"
+			},
+			{
+				"inputs": [],
+				"name": "donate",
+				"outputs": [],
+				"stateMutability": "payable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"name": "donations",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "donor",
+						"type": "address"
+					}
+				],
+				"name": "getDonation",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "getTopDonors",
+				"outputs": [
+					{
+						"internalType": "address[3]",
+						"name": "topDonors",
+						"type": "address[3]"
+					},
+					{
+						"internalType": "uint256[3]",
+						"name": "topAmounts",
+						"type": "uint256[3]"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "owner",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "amount",
+						"type": "uint256"
+					}
+				],
+				"name": "withdraw",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {
+				"getTopDonors()": {
+					"returns": {
+						"topAmounts": "对应的捐赠金额",
+						"topDonors": "前 3 名捐赠者地址（不足 3 人时后面的地址为零地址）"
+					}
+				},
+				"withdraw(uint256)": {
+					"params": {
+						"amount": "提取金额（单位：wei）"
+					}
+				}
+			},
+			"title": "BeggingContract - 捐赠合约",
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {
+				"donate()": {
+					"notice": "捐赠函数，用户发送以太币即可完成捐赠"
+				},
+				"getDonation(address)": {
+					"notice": "查询某个地址的捐赠金额"
+				},
+				"getTopDonors()": {
+					"notice": "查询捐赠金额最多的前 3 个地址（遍历计算，不在链上维护榜单）"
+				},
+				"withdraw(uint256)": {
+					"notice": "合约所有者提取资金，支持指定金额部分提取"
+				}
+			},
+			"notice": "允许用户在指定时间段内向合约捐赠以太币，所有者可部分提取资金，并支持查询捐赠排行榜",
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"BeggingContract.sol": "BeggingContract"
+		},
+		"evmVersion": "osaka",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"BeggingContract.sol": {
+			"keccak256": "0x23b919f76e9f552ac5fa16e9484916619eac0de68a885f3d5b275cc3b4a10e50",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://f8bf018aced35c2cd5eb29cab2eb7fb1d1abe8d865d7a628c338bdaf0152490d",
+				"dweb:/ipfs/Qmeu4hWhVjsYHGDCPC8jm5hWeQ32nPrdjf1jsdeirnWLa9"
+			]
+		}
+	},
+	"version": 1
+}

@@ -1,0 +1,9 @@
+{
+  "MetaNodeStakeImplementation": "0x2a9837b1E5982309fD7935Fcd10b6ef54C295905",
+  "MetaNodeStakeProxy": "0xbAC133968c5b18e912D8cFB0a544E86aA9eE0f0A",
+  "MetaNodeToken": "0x04Da25523fa9846aB147AD30A91eA8Edeeda9FD0",
+  "chainId": 11155111,
+  "endBlock": 999999999999,
+  "metaNodePerBlock": 1000000000000000000,
+  "startBlock": 12393761
+}

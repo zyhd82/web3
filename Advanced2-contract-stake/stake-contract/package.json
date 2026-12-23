@@ -1,0 +1,23 @@
+{
+  "name": "metanode-stake-contract",
+  "version": "2.0.0",
+  "private": true,
+  "description": "MetaNode stake contracts (Foundry). Node is only used by openzeppelin-foundry-upgrades for upgrade-safety validation.",
+  "scripts": {
+    "build": "forge build",
+    "test": "forge test --force",
+    "test:fast": "forge test --no-match-contract UpgradeSafety",
+    "coverage": "forge coverage --no-match-contract UpgradeSafety --no-match-coverage \"(script|test)\" --report summary",
+    "gas": "forge test --gas-report --no-match-contract UpgradeSafety",
+    "anvil": "anvil",
+    "deploy:anvil": "forge script script/Deploy.s.sol --rpc-url anvil --broadcast --force --private-key 0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80",
+    "deploy:sepolia": "forge script script/Deploy.s.sol --rpc-url sepolia --broadcast --slow --force --verify --account deployer",
+    "upgrade:sepolia": "forge script script/Upgrade.s.sol --rpc-url sepolia --broadcast --slow --force --verify --account deployer",
+    "addpool:sepolia": "forge script script/AddPool.s.sol --rpc-url sepolia --broadcast --slow --account deployer",
+    "abi": "forge inspect MetaNodeStake abi --json",
+    "clean": "forge clean"
+  },
+  "devDependencies": {
+    "@openzeppelin/upgrades-core": "^1.48.0"
+  }
+}

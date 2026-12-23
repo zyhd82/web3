@@ -1,0 +1,13 @@
+# Foundry
+/out
+/cache
+/broadcast/*/31337/
+/deployments/31337.json
+
+# Node（仅用于 OZ upgrades-core 校验）
+node_modules
+
+# 环境变量 / 私钥
+.env
+
+.DS_Store

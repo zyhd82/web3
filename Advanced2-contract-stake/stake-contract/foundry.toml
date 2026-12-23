@@ -1,0 +1,43 @@
+[profile.default]
+src = "contracts"
+test = "test"
+script = "script"
+out = "out"
+libs = ["lib"]
+
+# solc 0.8.22，开启优化器以显著缩减合约字节码体积（适配 Sepolia Glamsterdam / EIP-8037 状态创建 Gas 涨价与 EIP-7825 单笔交易 Gas 上限）
+solc_version = "0.8.22"
+optimizer = true
+optimizer_runs = 200
+# solc 0.8.22 的默认 EVM 版本是 shanghai；显式指定，避免 Foundry 默认值变化
+evm_version = "shanghai"
+
+# openzeppelin-foundry-upgrades 需要以下配置来做升级安全校验
+ffi = true
+ast = true
+build_info = true
+extra_output = ["storageLayout"]
+
+# 允许脚本读取 .env 中的变量与写入部署记录
+fs_permissions = [{ access = "read", path = "./out" }, { access = "read-write", path = "./deployments" }]
+
+remappings = [
+    "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
+    "@openzeppelin/contracts-upgradeable/=lib/openzeppelin-contracts-upgradeable/contracts/",
+    "@openzeppelin/foundry-upgrades/=lib/openzeppelin-foundry-upgrades/src/",
+    "forge-std/=lib/forge-std/src/",
+]
+
+[rpc_endpoints]
+sepolia = "${SEPOLIA_RPC_URL}"
+anvil = "http://127.0.0.1:8545"
+
+[etherscan]
+sepolia = { key = "${ETHERSCAN_API_KEY}" }
+
+[fmt]
+line_length = 120
+
+# Foundry 1.x 默认在 build 时跑 lint，输出大量 note 干扰编译结果；需要时手动执行 `forge lint`
+[lint]
+lint_on_build = false
